@@ -1,0 +1,24 @@
+---
+BreakBeforeBraces: Allman
+IndentWidth: 4
+PointerAlignment: Left
+ColumnLimit: 100
+SpaceBeforeParens: ControlStatements
+AllowShortFunctionsOnASingleLine: Empty
+NamespaceIndentation: All
+BreakBeforeBinaryOperators: None
+BreakConstructorInitializers: BeforeComma
+AlignConsecutiveAssignments: None
+IndentCaseLabels: false
+AccessModifierOffset: 0
+AlignTrailingComments: true
+SortIncludes: Never
+AllowShortIfStatementsOnASingleLine: WithoutElse
+AllowShortBlocksOnASingleLine: Empty
+SpacesInParentheses: false
+BreakBeforeTernaryOperators: true
+BinPackArguments: false
+BinPackParameters: true
+AlwaysBreakTemplateDeclarations: Yes
+IndentPPDirectives: BeforeHash
+...
