@@ -1,0 +1,40 @@
+name: Build & Release
+
+# Builds injector.exe with MSBuild and attaches it to a release.
+# Triggers on pushing a version tag (e.g. 1.0.0) or manually.
+
+on:
+  push:
+    tags: ['v*', '[0-9]*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version tag (e.g. 1.0.0)'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  build-release:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: microsoft/setup-msbuild@v2
+
+      # The project targets v145 (VS 2026); GitHub runners only ship v143, so
+      # override the toolset for CI.
+      - name: Build
+        run: msbuild TPShell-Inject.sln /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v143 /m
+
+      - name: Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.event.inputs.version || github.ref_name }}
+        run: |
+          gh release create "$TAG" \
+            bin/Release-x64/injector.exe \
+            --title "TPShell-Inject $TAG" \
+            --generate-notes
