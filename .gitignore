@@ -1,7 +1,22 @@
+# Build output
 /bin/
 /obj/
+
+# Visual Studio workspace and user settings
 .vs/
+*.suo
 *.user
+*.userosscache
+*.sln.docstates
+
+# Visual C++ caches
 *.VC.db
 *.VC.opendb
 *.aps
+
+# Windows Explorer metadata
+Thumbs.db
+desktop.ini
+
+# Claude Code local files
+.claude/
